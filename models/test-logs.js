@@ -59,7 +59,9 @@ export function readLogs(){
 
 export function checkIfAllTestsArePending(){
     const logs = db.prepare(`SELECT * FROM ${TABLE_NAME}`).all();
-
+    if (!logs) {
+        return false;
+    }
     return !logs.find(log => log.status != 'pending');
 }
 
