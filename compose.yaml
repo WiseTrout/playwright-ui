@@ -12,7 +12,6 @@ services:
         org.opencontainers.image.description: "Playwright UI"
         org.opencontainers.image.licenses: MIT
       tags:
-        - "0.3"
         - "latest"
     ports: 
       - ${TESTS_MENU_PORT:-3000}:3000

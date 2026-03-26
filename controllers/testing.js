@@ -112,7 +112,8 @@ function getTestSettings(req, suitesList){
     const testsSettings = {
         global: {},
         selectedBrowsers: [],
-        suites: []
+        suites: [],
+        sequential: false,
     };
 
     for(let key in req.body){
@@ -153,6 +154,9 @@ function getTestSettings(req, suitesList){
                 ...suiteInfo,
                 categories: []
             };
+            if (suiteSettings.sequential) {
+                testsSettings.sequential = true;
+            }
 
             testsSettings.suites.push(suiteSettings);
         }

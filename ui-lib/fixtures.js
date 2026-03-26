@@ -31,7 +31,7 @@ export const test =  base.extend({
             browser: testInfo.project.name
         };
 
-        if(suite.sequential){
+        if (suite.sequential){
             const thisTestIsFirst = checkIfAllTestsArePending();
             if(!thisTestIsFirst) await page.waitForTimeout(suite.sequenceInterval);
         }

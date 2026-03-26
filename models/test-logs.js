@@ -8,20 +8,20 @@ function initDB(){
     const db = new Database('test-logs.db');
     db.pragma('journal_mode = WAL');
     db.pragma('busy_timeout = 5000');
-    return db;
-}
-
-export function clearLogs(){
     const tableCreationSql = `CREATE TABLE IF NOT EXISTS testLogs (
             suite TEXT,
             testGroup TEXT,
             title TEXT,
             browser TEXT,
             status TEXT);`;
+    db.exec(tableCreationSql);
+    return db;
+}
+
+export function clearLogs(){
 
     const tableClearSql = `DELETE FROM ${TABLE_NAME};`;
 
-    db.exec(tableCreationSql);
     db.exec(tableClearSql);
 }
 
@@ -57,7 +57,7 @@ export function readLogs(){
 
 }
 
-export function checkIfAllTestsArePending(){
+export function checkIfAllTestsArePending() {
     const logs = db.prepare(`SELECT * FROM ${TABLE_NAME}`).all();
 
     return !logs.find(log => log.status != 'pending');
